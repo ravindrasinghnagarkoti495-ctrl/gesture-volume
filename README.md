@@ -10,6 +10,10 @@ Control your laptop's volume with your hand. No keyboard, no mouse, just the web
 Pinch your thumb and index finger together to bring the volume down, spread them apart to
 bring it up, and hold a fist to mute. It runs on macOS, Windows and Linux.
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Pinching to change the volume and holding a fist to mute" width="560">
+</p>
+
 I wanted to try MediaPipe on something I'd actually use, and changing the volume while
 watching something from the bed seemed like a good excuse.
 
