@@ -1,0 +1,20 @@
+[project]
+name = "gesture-volume"
+version = "0.1.0"
+description = "Control your system volume with hand gestures using MediaPipe and OpenCV."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ravindra Singh Nagarkoti" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
