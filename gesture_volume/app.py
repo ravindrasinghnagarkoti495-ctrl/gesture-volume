@@ -94,12 +94,20 @@ def run(args: argparse.Namespace) -> None:
     started = time.monotonic()
     last_frame = started
     fps = 0.0
+    failed_reads = 0
 
     try:
         while True:
             ok, frame = cap.read()
             if not ok:
-                break
+                # macOS cameras often return empty frames for a moment after starting up.
+                failed_reads += 1
+                if failed_reads > 100:
+                    print("camera stopped sending frames")
+                    break
+                time.sleep(0.03)
+                continue
+            failed_reads = 0
             if not args.no_mirror:
                 frame = cv2.flip(frame, 1)
             h, w = frame.shape[:2]
